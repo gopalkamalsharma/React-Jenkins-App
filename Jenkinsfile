@@ -15,13 +15,12 @@ pipeline{
                 sh "sudo apt update"
                 sh "sudo apt install nodejs npm nginx -y"
                 echo "Nodejs and npm installed successfully"
+                sh "cd /React-Jenkins-App"
             }
         }
 
         stage('Install Dependencies'){
             steps{
-                sh "ls -lrt"
-                sh "cd /React-Jenkins-App"
                 sh "ls -lrt"
                 sh "npm install"
                 echo "Dependencies installed successfully"
