@@ -31,16 +31,21 @@ pipeline{
 
         stage('Build'){
             steps{
-                sh "npm run build"
-                echo "Build successfull"
+                dir('React-Jenkins-App'){
+                    sh "npm run build"
+                    echo "Build successfull"
+                }
             }
         }
         
         stage('Deploy'){
             steps{
-                sh "sudo cp -r dist/* /var/www/html/"
-                sh "sudo systemctl restart nginx"
-                echo "Deployment successfull"
+                dir('React-Jenkins-App'){
+                    sh "sudo cp -r dist/* /var/www/html/"
+                    sh "sudo systemctl restart nginx"
+                    echo "Deployment successfull"
+                }
+                
             }
         }
         
