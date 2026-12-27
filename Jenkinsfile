@@ -4,30 +4,40 @@ pipeline{
     stages{
 
         stage('Checkout SCM'){
-            checkout scm
-            echo "Code checked out successfully"
+            steps{
+                checkout scm
+                echo "Code checked out successfully"
+            }
         }
 
         stage('Install Tools'){
-            sh "sudo apt update"
-            sh "sudo apt install nodejs npm nginx -y"
-            echo "Nodejs and npm installed successfully"
+            steps{
+                sh "sudo apt update"
+                sh "sudo apt install nodejs npm nginx -y"
+                echo "Nodejs and npm installed successfully"
+            }
         }
 
         stage('Install Dependencies'){
-            sh "npm install"
-            echo "Dependencies installed successfully"
+            steps{
+                sh "npm install"
+                echo "Dependencies installed successfully"
+            }
         }
 
         stage('Build'){
-            sh "npm run build"
-            echo "Build successfull"
+            steps{
+                sh "npm run build"
+                echo "Build successfull"
+            }
         }
         
         stage('Deploy'){
-            sh "sudo cp -r dist/* /var/www/html/"
-            sh "sudo systemctl restart nginx"
-            echo "Deployment successfull"
+            steps{
+                sh "sudo cp -r dist/* /var/www/html/"
+                sh "sudo systemctl restart nginx"
+                echo "Deployment successfull"
+            }
         }
         
     }
