@@ -22,6 +22,7 @@ pipeline{
             steps{
                 sh "ls -lrt"
                 sh "cd React-Jenkins-App"
+                sh "ls -lrt"
                 sh "npm install"
                 echo "Dependencies installed successfully"
             }
