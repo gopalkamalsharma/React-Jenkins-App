@@ -20,6 +20,7 @@ pipeline{
 
         stage('Install Dependencies'){
             steps{
+                sh "pwd"
                 sh "npm install"
                 echo "Dependencies installed successfully"
             }
